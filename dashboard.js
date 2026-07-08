@@ -1,4 +1,4 @@
-
+ 
 (async function protectPage() {
   const sessionId = localStorage.getItem("sessionId");
 
