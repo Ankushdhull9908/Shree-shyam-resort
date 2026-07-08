@@ -8,7 +8,7 @@
   }
 
   try {
-    const res = await fetch("https://saigangahotelmanagement-some-changes.onrender.com/api/verify-session", {
+    const res = await fetch("https://clone-hotel-management.onrender.com/api/verify-session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sessionId })
@@ -27,7 +27,7 @@
 
 
 
-const API_URL = "https://saigangahotelmanagement-some-changes.onrender.com/newapi";
+const API_URL = "https://clone-hotel-management.onrender.com/newapi";
 
 const HOTEL_ADDRESS = `ADDRESS: NAGAR, SHRIDI ROAD, GUHA, TALUKA RAHURI,
 DIST: AHILYANAGAR, STATE: MAHARASHTRA, PINCODE: 413706`;
