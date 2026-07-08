@@ -160,7 +160,7 @@ function shareBooking(bookingId) {
   const balance = Number(b.totalAmount || 0) - paid;
 
   const text = `
-Hotel: SAI GANGA HOTEL
+Hotel: GAYATRI PALACE
 Booking ID: ${b.bookingId}
 Customer: ${b.customerName} (${b.mobile})
 Rooms: ${(b.roomNumbers || []).join(", ") || "TBD"}
@@ -184,7 +184,7 @@ function shareAdvanceBooking(bookingId) {
   if (!b) return alert("Booking not found");
 
   const text = `
-Hotel: SAI GANGA HOTEL
+Hotel: GAYATRI PALACE
 Advance Booking ID: ${b.bookingId}
 Customer: ${b.customerName} (${b.mobile})
 
@@ -207,7 +207,7 @@ function shareCustomer(customerId) {
   if (!c) return alert("Customer not found");
 
   const text = `
-Hotel: SAI GANGA HOTEL
+Hotel: GAYATRI PALACE
 Customer ID: ${c.customerId}
 Name: ${c.name}
 Mobile: ${c.mobile}
@@ -224,7 +224,7 @@ function sharePayment(paymentId) {
   if (!p) return alert("Payment not found");
 
   const text = `
-Hotel: SAI GANGA HOTEL
+Hotel:GAYATRI PALACE
 Payment ID: ${p.paymentId}
 Booking ID: ${p.bookingId}
 Customer: ${p.customerName}
@@ -2620,7 +2620,7 @@ const numPersons = booking.raw?.numPersons || booking.raw?.["Number of Persons"]
 </head>
 <body>
   <div class="header">
-    <h1>SAI GANGA HOTEL</h1>
+    <h1>GAYATRI PALACE</h1>
     <div style="font-size: 11px; margin: 8px 0;">${HOTEL_ADDRESS}</div>
     <p style="color: #27ae60; font-weight: bold;">🌿 100% PURE VEG</p>
     <div style="font-size: 18px; margin: 12px 0; font-weight: bold;">BOOKING INVOICE</div>
