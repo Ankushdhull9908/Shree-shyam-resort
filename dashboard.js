@@ -1,4 +1,7 @@
- 
+
+const IS_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const SERVER_BASE = IS_LOCAL ? "http://localhost:3001" : "https://clone-hotel-management.onrender.com/newapi";
+
 (async function protectPage() {
   const sessionId = localStorage.getItem("sessionId");
 
@@ -8,7 +11,7 @@
   }
 
   try {
-    const res = await fetch("https://clone-hotel-management.onrender.com/api/verify-session", {
+    const res = await fetch(`${SERVER_BASE}/api/verify-session`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sessionId })
@@ -27,7 +30,7 @@
 
 
 
-const API_URL = "https://clone-hotel-management.onrender.com/newapi";
+const API_URL = `${SERVER_BASE}/newapi`;
 
 const HOTEL_ADDRESS = `ADDRESS: NAGAR, SHRIDI ROAD, GUHA, TALUKA RAHURI,
 DIST: AHILYANAGAR, STATE: MAHARASHTRA, PINCODE: 413706`;
