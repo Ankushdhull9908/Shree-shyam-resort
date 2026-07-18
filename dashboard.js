@@ -1807,7 +1807,7 @@ function updateAllTables() {
                     ${isConfirmed ? `<button class="action-btn btn-danger" onclick="checkoutBooking('${b.bookingId}')">📤 Checkout</button>` : ""}
                     <button class="action-btn btn-info" onclick="shareBooking('${b.bookingId}')">📤 Share</button>
 
-                    <button class="action-btn btn-success" onclick="printInvoiceMini('${b.bookingId}')">🖨️ Print</button>
+                    <button class="action-btn btn-success" onclick="openPrintOptions('${b.bookingId}')">🖨️ Print</button>
                     <button class="action-btn btn-danger" onclick="deleteBooking('${b.bookingId}')">🗑️ Delete</button>
                   </div>
                 </td>
@@ -2531,20 +2531,41 @@ function showSection(sectionId, event) {
 /* =========================================================
    ✅ MINI PRINT (kept small)
    ========================================================= */
-function printInvoiceMini(bookingId) {
+const DISCOUNT_RATE = 0.10;
+const GST_RATE = 0.12;
+
+function openPrintOptions(bookingId) {
+  const modal = document.createElement("div");
+  modal.className = "modal active";
+
+  modal.innerHTML = `
+    <div class="modal-content" style="max-width: 380px; text-align:center;">
+      <div class="modal-header">
+        <h2>🖨️ Print Invoice</h2>
+        <span class="close-btn" onclick="this.closest('.modal').remove()">×</span>
+      </div>
+      <p style="margin-bottom:20px;color:#555;">Choose how you'd like to print this invoice:</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <button class="btn btn-success" onclick="printInvoiceMini('${bookingId}', true); this.closest('.modal').remove();">
+          🧾 Print with GST (12%)
+        </button>
+        <button class="btn btn-primary" onclick="printInvoiceMini('${bookingId}', false); this.closest('.modal').remove();">
+          🖨️ Print without GST
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+}
+
+function printInvoiceMini(bookingId, withGST = false) {
   const booking = bookings.find(b => String(b.bookingId) === String(bookingId));
   if (!booking) return alert("Booking not found");
 
   console.log('printinvoice booking',booking)
 
   const bookingPayments = payments.filter(p => String(p.bookingId) === String(bookingId));
-
-  const totalAmount = Number(booking.totalAmount || 0);
-  const totalPaid = bookingPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0);
-
-  const rawBalance = totalAmount - totalPaid;
-  const balanceDue = Math.max(0, rawBalance);
-  const extraPaid = Math.max(0, -rawBalance);
 
   // Food orders: prefer booking.foodOrders, else fallback raw
   const foodList =
@@ -2558,6 +2579,22 @@ function printInvoiceMini(bookingId) {
       `<tr><td>🍽️ ${i.name} (x${i.quantity})</td><td style="text-align:right;font-weight:bold;">₹${Number(i.total || 0)}</td></tr>`
     ).join("");
   }
+
+  const foodTotal = foodList.reduce((sum, i) => sum + Number(i.total || 0), 0);
+  const grossTotal = Number(booking.totalAmount || 0) + foodTotal;
+
+  const discountAmount = grossTotal * DISCOUNT_RATE;
+  const afterDiscount = grossTotal - discountAmount;
+
+  const cgst = withGST ? afterDiscount * (GST_RATE / 2) : 0;
+  const sgst = withGST ? afterDiscount * (GST_RATE / 2) : 0;
+  const totalAmount = afterDiscount + cgst + sgst;
+
+  const totalPaid = bookingPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+
+  const rawBalance = totalAmount - totalPaid;
+  const balanceDue = Math.max(0, rawBalance);
+  const extraPaid = Math.max(0, -rawBalance);
 
   // Payment History HTML
   let paymentHistoryHTML = "";
@@ -2625,7 +2662,7 @@ const numPersons = booking.raw?.numPersons || booking.raw?.["Number of Persons"]
     <h1>GAYATRI PALACE</h1>
     <div style="font-size: 11px; margin: 8px 0;">${HOTEL_ADDRESS}</div>
     <p style="color: #27ae60; font-weight: bold;">🌿 100% PURE VEG</p>
-    <div style="font-size: 18px; margin: 12px 0; font-weight: bold;">BOOKING INVOICE</div>
+    <div style="font-size: 18px; margin: 12px 0; font-weight: bold;">BOOKING INVOICE${withGST ? " (GST)" : ""}</div>
     <p><strong>Invoice:</strong> ${booking.bookingId}</p>
     <p style="font-size: 11px;">Date: ${new Date().toLocaleDateString("en-GB")} | Time: ${time12()}</p>
   </div>
@@ -2671,21 +2708,38 @@ const numPersons = booking.raw?.numPersons || booking.raw?.["Number of Persons"]
   </table>
 
   <div class="summary-box">
-    <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:bold;margin-bottom:6px;">
-      <span>💵 Total Amount:</span><span>₹${totalAmount}</span>
+    <div style="display:flex;justify-content:space-between;margin:4px 0;">
+      <span>Subtotal:</span><span>₹${grossTotal.toFixed(2)}</span>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;color:#c62828;margin:4px 0;">
+      <span>🏷️ Discount (10%):</span><span>-₹${discountAmount.toFixed(2)}</span>
+    </div>
+
+    ${withGST ? `
+      <div style="display:flex;justify-content:space-between;margin:4px 0;">
+        <span>CGST (6%):</span><span>₹${cgst.toFixed(2)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin:4px 0;">
+        <span>SGST (6%):</span><span>₹${sgst.toFixed(2)}</span>
+      </div>
+    ` : ""}
+
+    <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:bold;margin:8px 0 6px;padding-top:8px;border-top:1px solid #ffcc80;">
+      <span>💵 Total Amount:</span><span>₹${totalAmount.toFixed(2)}</span>
     </div>
 
     <div style="display:flex;justify-content:space-between;color:#2e7d32;margin:6px 0;">
-      <span>✅ Paid:</span><span>₹${totalPaid}</span>
+      <span>✅ Paid:</span><span>₹${totalPaid.toFixed(2)}</span>
     </div>
 
     <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:bold;color:${balanceDue === 0 ? "#2e7d32" : "#c62828"};padding-top:8px;border-top:2px solid #ff9800;">
-      <span>${balanceDue === 0 ? "✅" : "⚠️"} Balance Due:</span><span>₹${balanceDue}</span>
+      <span>${balanceDue === 0 ? "✅" : "⚠️"} Balance Due:</span><span>₹${balanceDue.toFixed(2)}</span>
     </div>
 
     ${extraPaid > 0 ? `
       <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:bold;color:#2e7d32;margin-top:8px;">
-        <span>🟢 Extra Paid:</span><span>₹${extraPaid}</span>
+        <span>🟢 Extra Paid:</span><span>₹${extraPaid.toFixed(2)}</span>
       </div>
     ` : ""}
   </div>
@@ -2699,7 +2753,7 @@ const numPersons = booking.raw?.numPersons || booking.raw?.["Number of Persons"]
 
   <div style="text-align:center;margin-top:15px;padding-top:12px;border-top:2px solid #ddd;font-size:11px;">
     <p style="font-weight:bold;font-size:14px;">Thank you! 🙏</p>
-    <p style="margin: 8px 0; font-weight: bold;">📞 8390400008</p>
+    <p style="margin: 8px 0; font-weight: bold;">📞 +917479885300</p>
   </div>
 </body>
 </html>`);
@@ -2772,7 +2826,7 @@ function searchBookings() {
           <span class="badge badge-success">${b.status || "-"}</span>
         </td>
         <td>
-          <button class="action-btn btn-success" onclick="printInvoiceMini('${b.bookingId}')">🖨️</button>
+          <button class="action-btn btn-success" onclick="openPrintOptions('${b.bookingId}')">🖨️</button>
           <button class="action-btn btn-danger" onclick="deleteBooking('${b.bookingId}')">🗑️</button>
         </td>
       </tr>
