@@ -32,8 +32,7 @@ const SERVER_BASE = IS_LOCAL ? "http://localhost:3001" : "https://clone-hotel-ma
 
 const API_URL = `${SERVER_BASE}/newapi`;
 
-const HOTEL_ADDRESS = `ADDRESS: NAGAR, SHRIDI ROAD, GUHA, TALUKA RAHURI,
-DIST: AHILYANAGAR, STATE: MAHARASHTRA, PINCODE: 413706`;
+const HOTEL_ADDRESS = `ADDRESS: Jitwarpur nizamat ward no 16 Sonelal dhala Malgodam road samastipur bihar 848134`;
 
 /* -------------------- STATE -------------------- */
 const userFoodCarts = {};

@@ -5,8 +5,7 @@ const API_URL = window.location.hostname === 'localhost'
     : '/api';
 
 const rooms = { first: [], second: [], third: [] };
-const HOTEL_ADDRESS = `ADDRESS: NAGAR, SHRIDI ROAD, GUHA, TALUKA RAHURI,
-DIST: AHILYANAGAR, STATE: MAHARASHTRA, PINCODE: 413706`;
+const HOTEL_ADDRESS = `ADDRESS: Jitwarpur nizamat ward no 16 Sonelal dhala Malgodam road samastipur bihar 848134`;
 
 
 const GOOGLE_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1bfzwqGH20vhZi3PxpMhQglDg_aHsmZes';
