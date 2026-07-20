@@ -32,7 +32,7 @@ const SERVER_BASE = IS_LOCAL ? "http://localhost:3001" : "https://clone-hotel-ma
 
 const API_URL = `${SERVER_BASE}/newapi`;
 
-const HOTEL_ADDRESS = `ADDRESS: Jitwarpur nizamat ward no 16 Sonelal dhala Malgodam road samastipur bihar 848134`;
+const HOTEL_ADDRESS = `ADDRESS: NH 56 MUDASEL, KHAMERA, GHATOL , BANSWARA , Rajasthan  327027`;
 
 /* -------------------- STATE -------------------- */
 const userFoodCarts = {};
@@ -162,7 +162,7 @@ function shareBooking(bookingId) {
   const balance = Number(b.totalAmount || 0) - paid;
 
   const text = `
-Hotel: GAYATRI PALACE
+Hotel: SHREE SHYAM RESORT
 Booking ID: ${b.bookingId}
 Customer: ${b.customerName} (${b.mobile})
 Rooms: ${(b.roomNumbers || []).join(", ") || "TBD"}
@@ -186,7 +186,7 @@ function shareAdvanceBooking(bookingId) {
   if (!b) return alert("Booking not found");
 
   const text = `
-Hotel: GAYATRI PALACE
+Hotel: SHREE SHYAM RESORT
 Advance Booking ID: ${b.bookingId}
 Customer: ${b.customerName} (${b.mobile})
 
@@ -209,7 +209,7 @@ function shareCustomer(customerId) {
   if (!c) return alert("Customer not found");
 
   const text = `
-Hotel: GAYATRI PALACE
+Hotel: SHREE SHYAM RESORT
 Customer ID: ${c.customerId}
 Name: ${c.name}
 Mobile: ${c.mobile}
@@ -226,7 +226,7 @@ function sharePayment(paymentId) {
   if (!p) return alert("Payment not found");
 
   const text = `
-Hotel:GAYATRI PALACE
+Hotel: Shree shyam resort
 Payment ID: ${p.paymentId}
 Booking ID: ${p.bookingId}
 Customer: ${p.customerName}
@@ -2659,7 +2659,7 @@ const numPersons = booking.raw?.numPersons || booking.raw?.["Number of Persons"]
 </head>
 <body>
   <div class="header">
-    <h1>GAYATRI PALACE</h1>
+    <h1>SHREE SHYAM RESORT</h1>
     <div style="font-size: 11px; margin: 8px 0;">${HOTEL_ADDRESS}</div>
     <p style="color: #27ae60; font-weight: bold;">🌿 100% PURE VEG</p>
     <div style="font-size: 18px; margin: 12px 0; font-weight: bold;">BOOKING INVOICE${withGST ? " (GST)" : ""}</div>
@@ -2753,7 +2753,7 @@ const numPersons = booking.raw?.numPersons || booking.raw?.["Number of Persons"]
 
   <div style="text-align:center;margin-top:15px;padding-top:12px;border-top:2px solid #ddd;font-size:11px;">
     <p style="font-weight:bold;font-size:14px;">Thank you! 🙏</p>
-    <p style="margin: 8px 0; font-weight: bold;">📞 +917479885300</p>
+    <p style="margin: 8px 0; font-weight: bold;">📞 +918107731591</p>
   </div>
 </body>
 </html>`);
