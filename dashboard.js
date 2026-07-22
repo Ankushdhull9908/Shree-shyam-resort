@@ -1,6 +1,6 @@
 
 const IS_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-const SERVER_BASE = IS_LOCAL ? "http://localhost:3001" : "https://clone-hotel-management.onrender.com";
+const SERVER_BASE = IS_LOCAL ? "http://localhost:3001" : "https://shree-shyam-resort.onrender.com";
 
 (async function protectPage() {
   const sessionId = localStorage.getItem("sessionId");
